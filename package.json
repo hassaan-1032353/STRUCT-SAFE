@@ -1,0 +1,11 @@
+{
+  "name": "structsafe-beam-deflection-visualizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ICT for Structural Safety – Live Beam Deflection Visualizer",
+  "scripts": {
+    "dev": "npx serve -l 3000",
+    "start": "npx serve -l 3000",
+    "build": "echo 'Static site - no build required'"
+  }
+}

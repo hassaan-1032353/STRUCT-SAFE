@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – StructSafe Beam Deflection Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18M3 10h18M12 3v7M5 21V10M19 21V10M9 21v-4h6v4"/>
+                </svg>
+                <a href = "index.html" class="logo-text">StructSafe</a>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link active">About</a>
+            </nav>
+        </div>
+        <div class="subtitle">ICT for Structural Safety – Real-time Monitoring &amp; Awareness</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content about-page">
+        <h1 class="page-title">About This Project</h1>
+
+        <!-- Project Overview -->
+        <section class="about-section">
+            <h2 class="section-title">
+                <span class="section-icon">📋</span>
+                Project Overview
+            </h2>
+            <div class="section-content">
+                <p>
+                    Structural safety is paramount in engineering and construction. Beams, as fundamental load-bearing elements, 
+                    must be designed and monitored to prevent excessive deflection that could lead to structural failure. 
+                    This project demonstrates how Information and Communication Technology (ICT) can be leveraged to create 
+                    interactive, real-time visualization tools for understanding beam behavior under various loading conditions.
+                </p>
+                <p>
+                    The <strong>StructSafe – Beam Deflection Visualizer</strong> is an educational tool that allows users to 
+                    explore how different loads, materials, and configurations affect beam deflection. By providing immediate 
+                    visual and numerical feedback, it helps engineering students and enthusiasts develop intuition about 
+                    structural mechanics.
+                </p>
+            </div>
+        </section>
+
+        <!-- ICT Technologies Used -->
+        <section class="about-section">
+            <h2 class="section-title">
+                <span class="section-icon">💻</span>
+                ICT Technologies Used
+            </h2>
+            <div class="section-content">
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>HTML5 Canvas</h3>
+                        <p>Used for drawing the beam, supports, and deflection curves with real-time updates.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>JavaScript</h3>
+                        <p>Implements Euler-Bernoulli beam theory calculations and handles user interactions.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Chart.js</h3>
+                        <p>Creates dynamic, responsive charts for visualizing deflection history over time.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>CSS3</h3>
+                        <p>Modern styling with flexbox, grid layouts, and responsive design for all devices.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Web Audio API</h3>
+                        <p>Provides audio alerts when critical deflection thresholds are exceeded.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Real-time Simulation</h3>
+                        <p>Simulates live sensor data using time-varying functions to mimic actual monitoring systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="about-section">
+            <h2 class="section-title">
+                <span class="section-icon">⚙️</span>
+                How It Works
+            </h2>
+            <div class="section-content">
+                <h3>Euler-Bernoulli Beam Theory</h3>
+                <p>
+                    This tool uses the classical Euler-Bernoulli beam theory to calculate deflections. For a simply 
+                    supported beam with a point load P at distance 'a' from the left support, the deflection at any 
+                    point 'x' is given by:
+                </p>
+                <div class="formula-box">
+                    <p><strong>For x ≤ a:</strong></p>
+                    <code>δ(x) = (P × b × x) / (6 × E × I × L) × (L² - b² - x²)</code>
+                    <p><strong>For x > a:</strong></p>
+                    <code>δ(x) = (P × b × (L-x)) / (6 × E × I × L) × (2×L×x - x² - a²)</code>
+                </div>
+                
+                <h3>Load Types</h3>
+                <ul class="feature-list">
+                    <li><strong>Point Load:</strong> A concentrated force applied at a specific location along the beam.</li>
+                    <li><strong>Uniformly Distributed Load (UDL):</strong> A load spread evenly across the entire beam length, 
+                    with maximum deflection at the center: δ_max = (5 × w × L⁴) / (384 × E × I)</li>
+                </ul>
+
+                <h3>Safety Threshold</h3>
+                <p>
+                    The allowable deflection limit is set to L/250 (16 mm for a 4m beam), which is a common serviceability 
+                    criterion in structural engineering. Deflections are classified as:
+                </p>
+                <ul class="status-list">
+                    <li><span class="status-dot safe"></span> <strong>Safe:</strong> Deflection ≤ 10 mm</li>
+                    <li><span class="status-dot caution"></span> <strong>Caution:</strong> 10 mm &lt; Deflection ≤ 16 mm</li>
+                    <li><span class="status-dot critical"></span> <strong>Critical:</strong> Deflection &gt; 16 mm</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="about-section">
+            <h2 class="section-title">
+                <span class="section-icon">🎯</span>
+                Benefits to Community
+            </h2>
+            <div class="section-content">
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <h3>📚 Educational Value</h3>
+                        <p>Helps engineering students understand beam deflection concepts through interactive visualization.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>🌍 Public Awareness</h3>
+                        <p>Raises awareness about structural safety and the importance of proper engineering design.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>💰 Low-Cost Training</h3>
+                        <p>Provides a free, accessible tool for learning without expensive software or lab equipment.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3>🔬 Research Support</h3>
+                        <p>Can be extended for research demonstrations and preliminary structural analysis concepts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Members -->
+        <section class="about-section">
+            <h2 class="section-title">
+                <span class="section-icon">👥</span>
+                Team Members
+            </h2>
+            <div class="section-content">
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">MU</div>
+                        <h3>M. Umair</h3>
+                        <p class="reg-number">25-ME-221</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">AN</div>
+                        <h3>Ahmad Nawaz</h3>
+                        <p class="reg-number">25-ME-007</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">SR</div>
+                        <h3>Saad Raza</h3>
+                        <p class="reg-number">25-ME-045</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">AS</div>
+                        <h3>Ahmad Bin Arif Shah</h3>
+                        <p class="reg-number">25-ME-129</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">MS</div>
+                        <h3>Muhammad Shaffin</h3>
+                        <p class="reg-number">25-ME-109</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Sharing -->
+        <section class="about-section">
+            <h2 class="section-title">
+                <span class="section-icon">📢</span>
+                Knowledge-Sharing Activities
+            </h2>
+            <div class="section-content">
+                <div class="activity-card">
+                    <h3>Planned Webinar: "ICT in Structural Engineering"</h3>
+                    <p>
+                        Our team is planning to conduct an online webinar to demonstrate this tool and discuss how 
+                        ICT can be integrated into structural safety monitoring. The session will cover:
+                    </p>
+                    <ul>
+                        <li>Introduction to beam deflection and structural safety</li>
+                        <li>Live demonstration of the visualizer tool</li>
+                        <li>Discussion on real-world applications of similar technologies</li>
+                        <li>Q&amp;A session for students and enthusiasts</li>
+                    </ul>
+                    <p class="activity-note">
+                        <strong>Target Audience:</strong> Engineering students, educators, and anyone interested in 
+                        structural engineering and ICT applications.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4 class="footer-title">ICT Group Project</h4>
+                <p>Smart Manufacturing &amp; Structural Safety</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Team Members</h4>
+                <ul class="team-list">
+                    <li>M. Umair – 25-ME-221</li>
+                    <li>Ahmad Nawaz – 25-ME-007</li>
+                    <li>Saad Raza – 25-ME-045</li>
+                    <li>Ahmad Bin Arif Shah – 25-ME-129</li>
+                    <li>Muhammad Shaffin – 25-ME-109</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <p class="copyright">© 2026 – Educational Tool</p>
+                <p class="disclaimer">Not for real-world structural design without professional verification.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

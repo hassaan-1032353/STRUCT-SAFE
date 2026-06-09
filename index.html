@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StructSafe – Beam Deflection Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18M3 10h18M12 3v7M5 21V10M19 21V10M9 21v-4h6v4"/>
+                </svg>
+                <a href="index.html" class="logo-text">StructSafe</a>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+        </div>
+        <div class="subtitle">ICT for Structural Safety – Real-time Monitoring &amp; Awareness</div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span class="toast-icon">⚠️</span>
+        <span class="toast-message">CRITICAL – Deflection exceeds safe limit! Reduce load immediately.</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1 class="page-title">Live Beam Deflection Simulator</h1>
+        
+        <div class="visualizer-container">
+            <!-- Left Column: Canvas -->
+            <div class="canvas-section">
+                <div class="canvas-wrapper">
+                    <canvas id="beamCanvas" width="400" height="300"></canvas>
+                </div>
+                <div class="beam-info">
+                    <div class="info-item">
+                        <span class="info-label">Length:</span>
+                        <span class="info-value">4 m</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Allowable Deflection:</span>
+                        <span class="info-value">16 mm (L/250)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Controls -->
+            <div class="controls-section">
+                <div class="control-group">
+                    <label class="control-label">Load Type</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="loadType" value="point" checked>
+                            <span class="radio-custom"></span>
+                            Point Load
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="loadType" value="udl">
+                            <span class="radio-custom"></span>
+                            Uniformly Distributed Load (UDL)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Load Magnitude: <span id="loadValue">25</span> kN</label>
+                    <input type="range" id="loadSlider" min="0" max="50" value="25" class="slider">
+                </div>
+
+                <div class="control-group" id="positionControl">
+                    <label class="control-label">Load Position: <span id="positionValue">2.0</span> m</label>
+                    <input type="range" id="positionSlider" min="0" max="4" step="0.1" value="2" class="slider">
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Material</label>
+                    <select id="materialSelect" class="select">
+                        <option value="steel">Steel (E = 200 GPa)</option>
+                        <option value="aluminium">Aluminium (E = 69 GPa)</option>
+                        <option value="wood">Wood (E = 11 GPa)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="liveSensorToggle">
+                        <span class="toggle-switch"></span>
+                        Simulate Live Sensor
+                    </label>
+                </div>
+
+                <!-- Results -->
+                <div class="results-panel">
+                    <h3 class="results-title">Deflection Results</h3>
+                    <div class="result-item">
+                        <span class="result-label">Maximum Deflection:</span>
+                        <span id="maxDeflection" class="result-value safe">0.00 mm</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Safety Status:</span>
+                        <span id="safetyStatus" class="status-badge safe">Safe</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                    <button id="exportBtn" class="btn btn-primary">Export CSV</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical Chart -->
+        <div class="chart-section">
+            <h2 class="section-title">Deflection History</h2>
+            <div class="chart-wrapper">
+                <canvas id="deflectionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Data Log Table -->
+        <div class="data-log-section">
+            <h2 class="section-title">Data Log</h2>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Reading #</th>
+                            <th>Load (kN)</th>
+                            <th>Position (m)</th>
+                            <th>Deflection (mm)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bending Stress Simulator (independent) -->
+        <div class="stress-simulator">
+            <h2 class="section-title">Bending Stress Simulator</h2>
+            <div class="visualizer-container" style="margin-bottom: 0;">
+                <!-- Left: graphical simulation -->
+                <div class="canvas-section">
+                    <div class="canvas-wrapper">
+                        <canvas id="stressCanvas" width="400" height="200" style="background: #fafbfc; border: 2px solid #2c3e50; border-radius: 0.5rem;"></canvas>
+                    </div>
+                    <div class="beam-info">
+                        <div class="info-item">
+                            <span class="info-label">Cross‑section</span>
+                            <span class="info-value">50 mm × 126 mm</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">I (moment of inertia)</span>
+                            <span class="info-value">8.33×10⁻⁶ m⁴</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: controls -->
+                <div class="controls-section">
+                    <div class="control-group">
+                        <label class="control-label">Material</label>
+                        <select id="stressMaterialSelect" class="select">
+                            <option value="steel">Steel (σ_y = 250 MPa)</option>
+                            <option value="aluminium">Aluminium (σ_y = 200 MPa)</option>
+                            <option value="wood">Wood (σ_y = 30 MPa)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Bending Moment: <span id="momentValue">0</span> kNm</label>
+                        <input type="range" id="momentSlider" min="0" max="100" step="0.5" value="0" class="slider">
+                    </div>
+                    <div class="results-panel">
+                        <h3 class="results-title">Bending Stress Results</h3>
+                        <div class="result-item">
+                            <span class="result-label">Max Bending Stress:</span>
+                            <span id="bendingStressValue" class="result-value safe">0.00 MPa</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Stress Status:</span>
+                            <span id="bendingStressStatus" class="status-badge safe">Safe</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="resetStressBtn" class="btn btn-secondary">Reset Moment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4 class="footer-title">ICT Group Project</h4>
+                <p>Smart Manufacturing &amp; Structural Safety</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Team Members</h4>
+                <ul class="team-list">
+                    <li>M. Umair – 25-ME-221</li>
+                    <li>Ahmad Nawaz – 25-ME-007</li>
+                    <li>Saad Raza – 25-ME-045</li>
+                    <li>Ahmad Bin Arif Shah – 25-ME-129</li>
+                    <li>Muhammad Shaffin – 25-ME-109</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <p class="copyright">© 2026 – Educational Tool</p>
+                <p class="disclaimer">Not for real-world structural design without professional verification.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
